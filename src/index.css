@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060d1f;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom Animations for Naina's Universe */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-12px) translateX(6px);
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-120px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-10%) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(420px) translateX(48px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flickerFlame {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes blinkEyelidTop {
+  0%, 88%, 100% {
+    transform: translateY(-100%);
+  }
+  94% {
+    transform: translateY(-5%);
+  }
+}
+
+@keyframes blinkEyelidBottom {
+  0%, 88%, 100% {
+    transform: translateY(100%);
+  }
+  94% {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes gazeGentle {
+  0%, 100% {
+    transform: scale(1.06) translate3d(0px, 0px, 0px);
+  }
+  35% {
+    transform: scale(1.08) translate3d(5px, -4px, 0px);
+  }
+  70% {
+    transform: scale(1.07) translate3d(-4px, -2px, 0px);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-heart {
+  animation: floatHeart var(--float-duration, 3.2s) ease-out forwards;
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--petal-duration, 9s) linear infinite;
+}
+
+.animate-candle-flame {
+  animation: flickerFlame 1.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-gaze-gentle {
+  animation: gazeGentle 10s ease-in-out infinite;
+}
+
+.animate-blink-top {
+  animation: blinkEyelidTop 6.5s ease-in-out infinite;
+}
+
+.animate-blink-bottom {
+  animation: blinkEyelidBottom 6.5s ease-in-out infinite;
+}
+
+/* Flip card 3D helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-twinkle,
+  .animate-float-slow,
+  .animate-float-heart,
+  .animate-petal-fall,
+  .animate-candle-flame,
+  .animate-gaze-gentle,
+  .animate-blink-top,
+  .animate-blink-bottom {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "A Little Universe For Naina",
+  "description": "A romantic birthday digital universe created with love by Ritik for Naina.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
